@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { CSSProperties } from "react";
 import type { DataApp } from "@/lib/types";
+import Maskot from "./Maskot";
 import { TombolKonfirmasi } from "./ui";
 
 interface Props {
@@ -31,13 +32,17 @@ export default function Header({ preset, onMuatPreset, onKosongkan }: Props) {
   return (
     <header className="relative z-10">
       <div className="relative bg-coral px-5 pb-5 pt-8 text-ink">
-        <Kilau className="right-7 top-6 size-6 text-surface" />
-        <Kilau className="right-16 top-14 size-3.5 text-surface" style={{ animationDelay: "0.9s" }} />
-        <Kilau className="right-[4.75rem] top-5 size-2.5 text-surface" style={{ animationDelay: "1.7s" }} />
+        <Kilau className="right-28 top-7 size-4 text-surface" />
+        <Kilau className="right-5 top-5 size-5 text-surface" style={{ animationDelay: "0.9s" }} />
+        <Kilau className="right-24 top-24 size-3 text-surface" style={{ animationDelay: "1.7s" }} />
+        <Maskot className="absolute bottom-4 right-5 h-24 w-[5.3rem]" />
 
         <h1 className="font-brand text-4xl font-bold tracking-tight">Untung.in</h1>
-        <p className="mt-1 max-w-[17rem] text-sm font-medium">
-          Hitung HPP, tentukan harga jual, catat untung harian.
+        <p className="mt-1 max-w-[12.5rem] font-brand text-base font-semibold leading-snug">
+          Ramai itu bagus. Untung itu wajib.
+        </p>
+        <p className="mt-1 max-w-[12.5rem] text-[13px] font-medium leading-snug">
+          Hitung HPP, tentukan harga, catat untung harian.
         </p>
 
         <div className="relative mt-4 inline-block">
