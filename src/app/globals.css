@@ -57,8 +57,65 @@
   }
 }
 
+@keyframes pop {
+  0% {
+    transform: scale(0.8);
+  }
+  55% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes goyang {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(2deg);
+  }
+}
+
 @utility animate-masuk {
   animation: masuk 0.28s ease-out both;
+}
+
+@utility animate-pop {
+  animation: pop 0.35s ease-out;
+}
+
+@utility animate-goyang {
+  animation: goyang 3.6s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+
+@utility animate-susun {
+  & > * {
+    animation: masuk 0.35s ease-out both;
+  }
+  & > *:nth-child(2) {
+    animation-delay: 0.07s;
+  }
+  & > *:nth-child(3) {
+    animation-delay: 0.14s;
+  }
+  & > *:nth-child(4) {
+    animation-delay: 0.21s;
+  }
+  & > *:nth-child(n + 5) {
+    animation-delay: 0.28s;
+  }
+}
+
+@utility pola-titik {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--rose) 60%, transparent) 1.3px,
+    transparent 1.6px
+  );
+  background-size: 20px 20px;
 }
 
 @utility animate-kilau {
