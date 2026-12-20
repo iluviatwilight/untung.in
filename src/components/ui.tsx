@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ButtonHTMLAttributes, ChangeEvent, ReactNode } from "react";
 import { angka } from "@/lib/format";
 
@@ -17,17 +17,19 @@ interface KartuProps {
   nada: Nada;
   judul: string;
   subjudul?: string;
+  ikon?: ReactNode;
   aksi?: ReactNode;
   children: ReactNode;
 }
 
-export function Kartu({ nada, judul, subjudul, aksi, children }: KartuProps) {
+export function Kartu({ nada, judul, subjudul, ikon, aksi, children }: KartuProps) {
   const { warna, teks } = NADA[nada];
   return (
     <section
-      className="overflow-hidden rounded-3xl border-2 shadow-sm"
+      className="overflow-hidden rounded-3xl border-2"
       style={{
         borderColor: warna,
+        boxShadow: `0 4px 0 color-mix(in srgb, ${warna} 70%, var(--ink))`,
         background: `color-mix(in srgb, ${warna} 14%, var(--surface))`,
       }}
     >
@@ -35,16 +37,88 @@ export function Kartu({ nada, judul, subjudul, aksi, children }: KartuProps) {
         className="flex items-start justify-between gap-3 px-4 py-3"
         style={{ background: warna, color: teks }}
       >
-        <div>
-          <h2 className="font-brand text-xl font-bold leading-tight">{judul}</h2>
-          {subjudul && (
-            <p className="mt-0.5 text-[13px] font-medium leading-snug">{subjudul}</p>
+        <div className="flex items-start gap-3">
+          {ikon && (
+            <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-surface text-ink shadow-sm">
+              {ikon}
+            </span>
           )}
+          <div>
+            <h2 className="font-brand text-xl font-bold leading-tight">{judul}</h2>
+            {subjudul && (
+              <p className="mt-0.5 text-[13px] font-medium leading-snug">{subjudul}</p>
+            )}
+          </div>
         </div>
         {aksi}
       </header>
       <div className="p-4">{children}</div>
     </section>
+  );
+}
+
+export function AngkaHidup({
+  nilai,
+  format,
+  dariNol = false,
+}: {
+  nilai: number;
+  format: (n: number) => string;
+  dariNol?: boolean;
+}) {
+  const [tampil, setTampil] = useState(dariNol ? 0 : nilai);
+  const posisi = useRef(dariNol ? 0 : nilai);
+
+  useEffect(() => {
+    const awal = posisi.current;
+    if (awal === nilai) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      posisi.current = nilai;
+      setTampil(nilai);
+      return;
+    }
+    const mulai = performance.now();
+    let id = 0;
+    const langkah = (t: number) => {
+      const p = Math.min((t - mulai) / 700, 1);
+      const sekarang = awal + (nilai - awal) * (1 - Math.pow(1 - p, 3));
+      posisi.current = sekarang;
+      setTampil(sekarang);
+      if (p < 1) id = requestAnimationFrame(langkah);
+    };
+    id = requestAnimationFrame(langkah);
+    return () => cancelAnimationFrame(id);
+  }, [nilai]);
+
+  return <>{format(tampil)}</>;
+}
+
+export function Cincin({ persen, teks, sub }: { persen: number; teks: string; sub: string }) {
+  const r = 34;
+  const keliling = 2 * Math.PI * r;
+  const isi = Math.min(Math.max(persen, 0), 100) / 100;
+  return (
+    <div className="relative size-24 shrink-0" role="img" aria-label={`${teks} ${sub}`}>
+      <svg viewBox="0 0 88 88" className="size-full -rotate-90">
+        <circle cx="44" cy="44" r={r} fill="none" stroke="var(--rose)" strokeWidth="10" opacity="0.5" />
+        <circle
+          cx="44"
+          cy="44"
+          r={r}
+          fill="none"
+          stroke="var(--reseda)"
+          strokeWidth="10"
+          strokeLinecap="round"
+          strokeDasharray={keliling}
+          strokeDashoffset={keliling * (1 - isi)}
+          className="transition-[stroke-dashoffset] duration-700 ease-out"
+        />
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center leading-none">
+        <span className="num-rupiah font-brand text-lg font-bold">{teks}</span>
+        <span className="mt-0.5 text-[11px] font-semibold text-ink/80">{sub}</span>
+      </div>
+    </div>
   );
 }
 
