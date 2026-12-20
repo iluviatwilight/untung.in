@@ -54,6 +54,24 @@ export function hitungMenu(menu: Menu, bahan: Bahan[]) {
   };
 }
 
+export function analisisMenu(menu: Menu[], bahan: Bahan[]) {
+  return menu
+    .map((m) => {
+      const { hpp } = hitungMenu(m, bahan);
+      const bersih = m.hargaJual * (1 - m.komisi / 100);
+      const labaPerPorsi = bersih - hpp;
+      return {
+        menu: m,
+        hpp,
+        labaPerPorsi,
+        margin: m.hargaJual > 0 ? (labaPerPorsi / m.hargaJual) * 100 : 0,
+        siap: hpp > 0 && m.hargaJual > 0,
+        hargaSaran: sarankanHarga(hpp, 30, m.komisi),
+      };
+    })
+    .sort((a, b) => b.labaPerPorsi - a.labaPerPorsi);
+}
+
 interface InputSimulasi {
   hpp: number;
   hargaJual: number;
