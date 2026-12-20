@@ -3,7 +3,8 @@
 import { hitungQuick, statusUntung } from "@/lib/hitung";
 import { angka, persen, rupiah } from "@/lib/format";
 import type { InputQuick } from "@/lib/types";
-import { AngkaInput, Field, Kartu, Lencana } from "./ui";
+import { Ikon } from "./ikon";
+import { AngkaHidup, AngkaInput, Cincin, Field, Kartu, Lencana } from "./ui";
 
 interface Props {
   input: InputQuick;
@@ -18,6 +19,7 @@ export default function QuickHitung({ input, onUbah }: Props) {
     <Kartu
       nada="coral"
       judul="Hitung Cepat"
+      ikon={<Ikon id="hitung" />}
       subjudul="Isi empat angka, harga jual langsung keluar."
     >
       <div className="grid grid-cols-2 gap-3">
@@ -37,22 +39,27 @@ export default function QuickHitung({ input, onUbah }: Props) {
 
       <div className="mt-4 rounded-2xl bg-surface p-4 ring-1 ring-rose">
         <p className="text-xs font-semibold text-ink/80">HPP per porsi</p>
-        <p className="num-rupiah font-brand text-3xl font-bold">{rupiah(h.hpp)}</p>
+        <p className="num-rupiah font-brand text-3xl font-bold">
+          <AngkaHidup nilai={h.hpp} format={rupiah} />
+        </p>
 
-        <div className="mt-3 flex items-end justify-between gap-3 border-t border-dashed border-rose pt-3">
-          <div>
+        <div className="mt-3 flex items-center justify-between gap-3 border-t border-dashed border-rose pt-3">
+          <div className="min-w-0 space-y-1.5">
             <p className="text-xs font-semibold text-ink/80">Saran harga jual</p>
-            <p className="num-rupiah font-brand text-2xl font-bold text-reseda-deep">
-              {rupiah(h.saranHarga)}
+            <p className="num-rupiah font-brand text-3xl font-bold text-reseda-deep">
+              <AngkaHidup nilai={h.saranHarga} format={rupiah} />
             </p>
+            {status ? (
+              <Lencana nada={status.nada}>{status.label}</Lencana>
+            ) : (
+              <Lencana nada="rose">Isi angka dulu</Lencana>
+            )}
           </div>
-          {status ? (
-            <Lencana nada={status.nada}>
-              {status.label} · +{persen(h.untungAktual)}
-            </Lencana>
-          ) : (
-            <Lencana nada="rose">Isi angka dulu</Lencana>
-          )}
+          <Cincin
+            persen={h.untungAktual}
+            teks={`+${persen(h.untungAktual, 0)}`}
+            sub="untung"
+          />
         </div>
 
         {h.hpp > 0 && (
