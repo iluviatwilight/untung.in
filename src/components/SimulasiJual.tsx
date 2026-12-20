@@ -4,6 +4,7 @@ import { useState } from "react";
 import { angka, persen, rupiah } from "@/lib/format";
 import { sarankanHarga, simulasiJual, statusUntung } from "@/lib/hitung";
 import type { Menu } from "@/lib/types";
+import { Ikon } from "./ikon";
 import { AngkaInput, Field, Kartu, Lencana, Stepper } from "./ui";
 
 interface Props {
@@ -39,6 +40,7 @@ export default function SimulasiJual({ menu, hpp, onUbah }: Props) {
     <Kartu
       nada="rose"
       judul="Simulasi Jual & Laba"
+      ikon={<Ikon id="simulasi" />}
       subjudul={`Menu: ${menu.nama || "tanpa nama"}`}
     >
       <div className="grid grid-cols-2 gap-3">
