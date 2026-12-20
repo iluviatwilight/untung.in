@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import MasterBahan from "@/components/MasterBahan";
 import PeracikMenu from "@/components/PeracikMenu";
 import QuickHitung from "@/components/QuickHitung";
+import { HeroHariIni, WawasanMenu } from "@/components/Ringkasan";
 import RekapHarian from "@/components/RekapHarian";
 import SimulasiJual from "@/components/SimulasiJual";
 import { useUntung } from "@/hooks/useUntung";
@@ -36,7 +37,7 @@ export default function Beranda() {
   }
 
   return (
-    <div className="mx-auto min-h-dvh max-w-md bg-blush md:border-x md:border-rose/70">
+    <div className="pola-titik mx-auto min-h-dvh max-w-md bg-blush md:border-x md:border-rose/70">
       <Header
         preset={data.preset}
         onMuatPreset={aksi.muatPreset}
@@ -47,8 +48,19 @@ export default function Beranda() {
         {!siap ? (
           <Kerangka />
         ) : (
-          <div key={tab} className="animate-masuk space-y-4">
-            {tab === "hitung" && <QuickHitung input={data.quick} onUbah={aksi.ubahQuick} />}
+          <div key={tab} className="animate-susun space-y-4">
+            {tab === "hitung" && (
+              <>
+                <HeroHariIni
+                  menu={data.menu}
+                  bahan={data.bahan}
+                  baris={rekapHariIni}
+                  onBuka={pilihTab}
+                />
+                <QuickHitung input={data.quick} onUbah={aksi.ubahQuick} />
+                <WawasanMenu menu={data.menu} bahan={data.bahan} />
+              </>
+            )}
 
             {tab === "bahan" && (
               <MasterBahan bahan={data.bahan} menu={data.menu} aksi={aksi} />
