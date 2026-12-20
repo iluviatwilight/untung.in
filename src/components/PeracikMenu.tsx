@@ -1,5 +1,6 @@
 "use client";
 
+import { Ikon } from "./ikon";
 import type { Aksi } from "@/hooks/useUntung";
 import { angka, persen, rupiah } from "@/lib/format";
 import { bagi, hitungMenu } from "@/lib/hitung";
@@ -113,6 +114,7 @@ export default function PeracikMenu({ menu, aktif, bahan, aksi, onPilih }: Props
     <Kartu
       nada="coral"
       judul="Peracik Menu"
+      ikon={<Ikon id="menu" />}
       subjudul="Susun resep per batch, HPP per porsi keluar otomatis."
     >
       <PilihMenu
