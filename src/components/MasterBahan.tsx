@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Ikon } from "./ikon";
 import type { Aksi } from "@/hooks/useUntung";
 import { angkaDesimal, rupiah, rupiahSatuan } from "@/lib/format";
 import { biayaPerSatuan } from "@/lib/hitung";
@@ -148,6 +149,7 @@ export default function MasterBahan({ bahan, menu, aksi }: Props) {
     <Kartu
       nada="sage"
       judul="Master Bahan"
+      ikon={<Ikon id="bahan" />}
       subjudul="Catat sekali, pakai ulang di semua menu."
       aksi={
         <Tombol kecil varian="garis" onClick={tambah}>
